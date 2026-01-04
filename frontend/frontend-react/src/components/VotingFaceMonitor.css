@@ -1,0 +1,321 @@
+/* VotingFaceMonitor.css */
+/* Security monitoring component styles */
+
+.voting-face-monitor {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.voting-face-monitor.disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Security Status Bar */
+.security-status-bar {
+  padding: 12px 16px;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  transition: background 0.3s ease;
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-icon {
+  font-size: 16px;
+  min-width: 20px;
+}
+
+.status-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.last-check {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+  width: 100%;
+}
+
+/* Violations Panel */
+.violations-panel {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  padding: 12px 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.violations-panel h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.violations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.violation-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.violation-item.low {
+  background: #f3f4f6;
+  border-left: 3px solid #6b7280;
+}
+
+.violation-item.medium {
+  background: #fef3c7;
+  border-left: 3px solid #f59e0b;
+}
+
+.violation-item.high {
+  background: #fee2e2;
+  border-left: 3px solid #ef4444;
+}
+
+.violation-item.critical {
+  background: #fecaca;
+  border-left: 3px solid #dc2626;
+  font-weight: 600;
+}
+
+.violation-time {
+  font-weight: 600;
+  margin-bottom: 2px;
+  opacity: 0.8;
+}
+
+.violation-message {
+  color: #374151;
+}
+
+/* Camera Preview */
+.camera-preview {
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.monitoring-video {
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+/* Error Display */
+.monitoring-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  border-left: 4px solid #ef4444;
+}
+
+.error-icon {
+  font-size: 16px;
+  min-width: 20px;
+}
+
+.error-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Monitoring Stats */
+.monitoring-stats {
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.stat-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-weight: 600;
+  color: #374151;
+  background: #ffffff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .voting-face-monitor {
+    top: 5px;
+    right: 5px;
+    left: 5px;
+    width: auto;
+    position: fixed;
+  }
+  
+  .status-content {
+    font-size: 13px;
+  }
+  
+  .status-text {
+    font-size: 12px;
+  }
+  
+  .camera-preview video {
+    width: 150px !important;
+    height: 112px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .voting-face-monitor {
+    position: relative;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  
+  .monitoring-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  
+  .stat-item {
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+    min-width: 80px;
+  }
+}
+
+/* Animation for status changes */
+.security-status-bar {
+  animation: statusPulse 0.5s ease-in-out;
+}
+
+@keyframes statusPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Violation alert animation */
+.violation-item {
+  animation: violationSlideIn 0.3s ease-out;
+}
+
+@keyframes violationSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Critical violation emphasis */
+.violation-item.critical {
+  animation: criticalPulse 2s ease-in-out infinite;
+}
+
+@keyframes criticalPulse {
+  0%, 100% {
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+  }
+  50% {
+    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.4);
+    transform: scale(1.01);
+  }
+}
+
+/* Status color variants */
+.security-status-bar.monitoring-active.verified {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.security-status-bar.monitoring-active.checking {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.security-status-bar.violation-detected {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  animation: violationAlert 1s ease-in-out infinite alternate;
+}
+
+.security-status-bar.camera-error {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+@keyframes violationAlert {
+  0% { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+  100% { background: linear-gradient(135deg, #fca5a5 0%, #ef4444 100%); }
+}
+
+/* Compact mode for smaller screens */
+.voting-face-monitor.compact {
+  width: 250px;
+}
+
+.voting-face-monitor.compact .security-status-bar {
+  padding: 8px 12px;
+}
+
+.voting-face-monitor.compact .status-text {
+  font-size: 12px;
+}
+
+.voting-face-monitor.compact .violations-panel {
+  padding: 8px 12px;
+}
+
+.voting-face-monitor.compact .monitoring-stats {
+  padding: 8px 12px;
+}

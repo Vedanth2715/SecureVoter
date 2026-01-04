@@ -1,0 +1,35 @@
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+
+# Virtual environments
+venv/
+securevoter-py310/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+
+# Node / Blockchain
+node_modules/
+logs/
+*.log
+ganache.log
+ganache.pid
+
+# Face data (VERY IMPORTANT)
+face_encodings/
+face_encodings_backup/
+face_encodings_old/
+
+# IDE
+.vscode/
+
+

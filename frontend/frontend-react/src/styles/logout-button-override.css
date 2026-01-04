@@ -1,0 +1,122 @@
+/* 
+ * Logout Button Override CSS
+ * This file ensures logout button colors are preserved
+ * against any conflicting global styles
+ */
+
+/* Force logout button styling with maximum specificity */
+.admin-dashboard-container .header-content .logout-btn,
+.admin-dashboard-container .logout-btn {
+  /* Background and Colors */
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  color: white !important;
+  
+  /* Layout and Spacing */
+  padding: 12px 24px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  
+  /* Typography */
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap !important;
+  
+  /* Visual Effects */
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3) !important;
+  transition: all 0.3s ease !important;
+  
+  /* Flexbox */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  
+  /* Cursor */
+  cursor: pointer !important;
+}
+
+/* Door icon styling */
+.admin-dashboard-container .logout-btn::before {
+  content: '🚪' !important;
+  font-size: 16px !important;
+  margin-right: 0 !important;
+}
+
+/* Hover state */
+.admin-dashboard-container .header-content .logout-btn:hover,
+.admin-dashboard-container .logout-btn:hover {
+  background: linear-gradient(135deg, #c0392b, #a93226) !important;
+  color: white !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 12px rgba(231, 76, 60, 0.4) !important;
+}
+
+/* Active/pressed state */
+.admin-dashboard-container .header-content .logout-btn:active,
+.admin-dashboard-container .logout-btn:active {
+  background: linear-gradient(135deg, #a93226, #922b21) !important;
+  color: white !important;
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 4px rgba(231, 76, 60, 0.2) !important;
+}
+
+/* Focus state for accessibility */
+.admin-dashboard-container .logout-btn:focus {
+  outline: 2px solid rgba(231, 76, 60, 0.5) !important;
+  outline-offset: 2px !important;
+}
+
+/* Alternative button colors if needed */
+.logout-btn-orange {
+  background: linear-gradient(135deg, #ff6b35, #e74c3c) !important;
+  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3) !important;
+}
+
+.logout-btn-orange:hover {
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  box-shadow: 0 6px 12px rgba(255, 107, 53, 0.4) !important;
+}
+
+.logout-btn-dark {
+  background: linear-gradient(135deg, #8b0000, #660000) !important;
+  box-shadow: 0 4px 8px rgba(139, 0, 0, 0.3) !important;
+}
+
+.logout-btn-dark:hover {
+  background: linear-gradient(135deg, #660000, #440000) !important;
+  box-shadow: 0 6px 12px rgba(139, 0, 0, 0.4) !important;
+}
+
+.logout-btn-gray {
+  background: linear-gradient(135deg, #6c757d, #495057) !important;
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3) !important;
+}
+
+.logout-btn-gray:hover {
+  background: linear-gradient(135deg, #495057, #343a40) !important;
+  box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4) !important;
+}
+
+/* Responsive design - ensure button works on mobile */
+@media (max-width: 768px) {
+  .admin-dashboard-container .logout-btn {
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    min-width: 80px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard-container .logout-btn {
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    min-width: 70px !important;
+  }
+  
+  .admin-dashboard-container .logout-btn::before {
+    font-size: 14px !important;
+  }
+}

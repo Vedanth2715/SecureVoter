@@ -1,0 +1,97 @@
+.security-timer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.voting-timer {
+  background-color: #e6f7ff;
+  color: #0066cc;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voting-timer span::before {
+  content: '⏱️';
+  margin-right: 5px;
+}
+
+.face-count-indicator {
+  background-color: #f0f9eb;
+  color: #52c41a;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.face-count-indicator.violation {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+  animation: pulse 1.5s infinite;
+}
+
+.face-count-indicator span::before {
+  content: '👤';
+  margin-right: 5px;
+}
+
+.face-count-indicator.violation span::before {
+  content: '⚠️';
+}
+
+.transaction-id-container {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.transaction-id {
+  font-family: monospace;
+  background-color: #e9ecef;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+  word-break: break-all;
+  font-size: 14px;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .security-timer-bar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  
+  .voting-timer,
+  .face-count-indicator {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,126 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="1" />
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#grad1)" />
+  
+  <!-- Security Pattern -->
+  <g opacity="0.07" fill="#2b77e5">
+    <!-- Shield Icons -->
+    <g transform="translate(100, 100)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(300, 150)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(500, 100)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(700, 150)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(200, 300)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(400, 350)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(600, 300)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(100, 450)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(300, 500)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(500, 450)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <g transform="translate(700, 500)">
+      <path d="M30,0 L60,15 L60,45 C60,70 30,85 30,85 C30,85 0,70 0,45 L0,15 L30,0 Z" />
+      <path d="M30,10 L50,20 L50,40 C50,55 30,65 30,65 C30,65 10,55 10,40 L10,20 L30,10 Z" fill="white" />
+      <circle cx="30" cy="35" r="10" fill="white" />
+    </g>
+    
+    <!-- Lock Icons -->
+    <g opacity="0.7">
+      <g transform="translate(150, 120)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(350, 170)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(550, 120)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(250, 320)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(450, 370)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(150, 470)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+      
+      <g transform="translate(550, 470)">
+        <rect x="10" y="15" width="30" height="25" rx="3" fill="white" />
+        <path d="M15,15 L15,10 C15,4.5 20.5,0 25,0 C29.5,0 35,4.5 35,10 L35,15" stroke="#2b77e5" stroke-width="3" fill="none" />
+        <circle cx="25" cy="25" r="5" fill="#2b77e5" />
+      </g>
+    </g>
+  </g>
+</svg>

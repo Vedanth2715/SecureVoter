@@ -1,0 +1,214 @@
+/* VotingSecurityMonitor.css */
+/* Minimal UI styles for background security monitoring during voting */
+
+.voting-security-monitor {
+  position: relative;
+}
+
+/* Security Status Indicator - Fixed position, minimal design */
+.security-status-indicator {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 100px;
+}
+
+/* Safe status - green */
+.security-status-indicator.safe {
+  background: linear-gradient(135deg, 
+    rgba(16, 185, 129, 0.9) 0%, 
+    rgba(5, 150, 105, 0.9) 100%);
+  color: white;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Warning status - yellow/orange */
+.security-status-indicator.warning {
+  background: linear-gradient(135deg, 
+    rgba(245, 158, 11, 0.9) 0%, 
+    rgba(217, 119, 6, 0.9) 100%);
+  color: white;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+/* Violation status - red */
+.security-status-indicator.violation {
+  background: linear-gradient(135deg, 
+    rgba(239, 68, 68, 0.9) 0%, 
+    rgba(220, 38, 38, 0.9) 100%);
+  color: white;
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: violation-pulse 1s ease-in-out infinite;
+}
+
+/* Error status - dark red */
+.security-status-indicator.error {
+  background: linear-gradient(135deg, 
+    rgba(127, 29, 29, 0.9) 0%, 
+    rgba(153, 27, 27, 0.9) 100%);
+  color: white;
+  border-color: rgba(127, 29, 29, 0.3);
+}
+
+/* Violation pulse animation */
+@keyframes violation-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 4px 12px rgba(239, 68, 68, 0.3),
+      0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 
+      0 6px 20px rgba(239, 68, 68, 0.5),
+      0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.status-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.status-text {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.last-check {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  font-weight: 400;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Development Debug Info */
+.security-debug-info {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #00ff00;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  max-width: 300px;
+  z-index: 999;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.security-debug-info > div {
+  margin: 2px 0;
+}
+
+.security-debug-info strong {
+  color: #ffff00;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .security-status-indicator {
+    top: 10px;
+    right: 10px;
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    min-width: 80px;
+  }
+  
+  .status-icon {
+    font-size: 1rem;
+  }
+  
+  .last-check {
+    display: none; /* Hide timestamp on small screens */
+  }
+  
+  .security-debug-info {
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.7rem;
+    padding: 8px;
+    max-width: 250px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .security-status-indicator {
+    border-width: 2px;
+  }
+  
+  .security-status-indicator.safe {
+    background: #16a34a;
+    border-color: #22c55e;
+  }
+  
+  .security-status-indicator.warning {
+    background: #ea580c;
+    border-color: #fb923c;
+  }
+  
+  .security-status-indicator.violation {
+    background: #dc2626;
+    border-color: #ef4444;
+  }
+  
+  .security-status-indicator.error {
+    background: #991b1b;
+    border-color: #b91c1c;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .security-status-indicator {
+    transition: none;
+  }
+  
+  .security-status-indicator.violation {
+    animation: none;
+  }
+  
+  @keyframes violation-pulse {
+    /* Disable animation for users who prefer reduced motion */
+    0%, 100% {
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+  }
+}
+
+/* Accessibility improvements */
+.security-status-indicator:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

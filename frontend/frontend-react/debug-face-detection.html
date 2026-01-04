@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-title {
+            color: #2563eb;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            border-left: 4px solid #2563eb;
+        }
+        .button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background: #1d4ed8;
+        }
+        .success { color: #059669; }
+        .error { color: #dc2626; }
+        .warning { color: #d97706; }
+        .info { color: #2563eb; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Face Detection Service Debug Tool</h1>
+    <p>This tool helps debug the face detection service state and configuration.</p>
+    
+    <div class="debug-section">
+        <div class="debug-title">Environment Detection Test</div>
+        <div id="environment-info">Loading...</div>
+        <button class="button" onclick="checkEnvironment()">Refresh Environment</button>
+    </div>
+    
+    <div class="debug-section">
+        <div class="debug-title">Face Detection Service State</div>
+        <div id="service-state">Service not initialized</div>
+        <button class="button" onclick="initializeService()">Initialize Service</button>
+        <button class="button" onclick="checkServiceState()">Check State</button>
+        <button class="button" onclick="registerTestVoter()">Register Test Voter</button>
+    </div>
+    
+    <div class="debug-section">
+        <div class="debug-title">Console Logs</div>
+        <p>Check the browser console (F12) for detailed logging information.</p>
+        <button class="button" onclick="clearConsole()">Clear Console</button>
+    </div>
+
+    <script>
+        // Mock Face Detection Service for testing
+        class MockFaceDetectionService {
+            constructor() {
+                this.isActive = false;
+                this.isDevelopmentMode = false;
+                this.authenticationState = {
+                    voterId: null,
+                    voterName: null,
+                    registeredFaceDescriptor: null,
+                    authenticationComplete: false
+                };
+                this.detectionState = {
+                    sessionStartTime: null,
+                    totalFramesProcessed: 0
+                };
+                this.consecutiveViolations = {
+                    noFace: 0,
+                    multipleFaces: 0,
+                    lowQuality: 0
+                };
+                
+                this.initialize();
+            }
+            
+            initialize() {
+                // Environment detection (same as in actual service)
+                this.isDevelopmentMode = this.checkDevelopmentMode();
+                
+                console.log('🔧 Face Detection Environment Check:', {
+                    NODE_ENV: window.process?.env?.NODE_ENV,
+                    hostname: window.location.hostname,
+                    port: window.location.port,
+                    protocol: window.location.protocol,
+                    href: window.location.href,
+                    isDevelopmentMode: this.isDevelopmentMode
+                });
+                
+                this.detectionState.sessionStartTime = Date.now();
+                return Promise.resolve(true);
+            }
+            
+            checkDevelopmentMode() {
+                return window.process?.env?.NODE_ENV === 'development' || 
+                       window.location.hostname === 'localhost' ||
+                       window.location.hostname.includes('localhost') ||
+                       window.location.port === '3000' ||
+                       window.location.port === '5173' ||
+                       window.location.hostname === '127.0.0.1';
+            }
+            
+            async registerVoterFace(voterId, voterName, faceDescriptor = null) {
+                console.log(`👤 Registering face for voter: ${voterName} (${voterId})`);
+                console.log('🔧 Current authentication state before registration:', {
+                    voterId: this.authenticationState.voterId,
+                    voterName: this.authenticationState.voterName,
+                    hasDescriptor: !!this.authenticationState.registeredFaceDescriptor,
+                    authComplete: this.authenticationState.authenticationComplete
+                });
+                
+                this.authenticationState.voterId = voterId;
+                this.authenticationState.voterName = voterName;
+                this.authenticationState.registeredFaceDescriptor = faceDescriptor || this.generateMockDescriptor(voterId);
+                this.authenticationState.authenticationComplete = true;
+                
+                console.log('✅ Authentication state after registration:', {
+                    voterId: this.authenticationState.voterId,
+                    voterName: this.authenticationState.voterName,
+                    hasDescriptor: !!this.authenticationState.registeredFaceDescriptor,
+                    authComplete: this.authenticationState.authenticationComplete,
+                    isDevelopmentMode: this.isDevelopmentMode
+                });
+                
+                return { success: true, message: 'Test voter registered' };
+            }
+            
+            generateMockDescriptor(voterId) {
+                return new Array(128).fill(0).map((_, i) => Math.sin(i * 0.1) + Math.random() * 0.1);
+            }
+            
+            getDebugState() {
+                return {
+                    isActive: this.isActive,
+                    isDevelopmentMode: this.isDevelopmentMode,
+                    authenticationState: {
+                        voterId: this.authenticationState.voterId,
+                        voterName: this.authenticationState.voterName,
+                        hasRegisteredFaceDescriptor: !!this.authenticationState.registeredFaceDescriptor,
+                        authenticationComplete: this.authenticationState.authenticationComplete
+                    },
+                    detectionState: {
+                        sessionStartTime: this.detectionState.sessionStartTime,
+                        totalFramesProcessed: this.detectionState.totalFramesProcessed
+                    },
+                    environment: {
+                        isDevelopmentMode: this.isDevelopmentMode,
+                        NODE_ENV: window.process?.env?.NODE_ENV,
+                        hostname: window.location.hostname,
+                        port: window.location.port,
+                        href: window.location.href
+                    }
+                };
+            }
+        }
+        
+        // Initialize service
+        let faceDetectionService = new MockFaceDetectionService();
+        
+        // Debug functions
+        function checkEnvironment() {
+            const envInfo = {
+                userAgent: navigator.userAgent,
+                location: {
+                    href: window.location.href,
+                    hostname: window.location.hostname,
+                    port: window.location.port,
+                    protocol: window.location.protocol
+                },
+                developmentChecks: {
+                    'NODE_ENV': window.process?.env?.NODE_ENV,
+                    'localhost hostname': window.location.hostname === 'localhost',
+                    'localhost includes': window.location.hostname.includes('localhost'),
+                    'port 3000': window.location.port === '3000',
+                    'port 5173': window.location.port === '5173',
+                    '127.0.0.1 hostname': window.location.hostname === '127.0.0.1'
+                },
+                isDevelopmentMode: faceDetectionService.checkDevelopmentMode()
+            };
+            
+            document.getElementById('environment-info').innerHTML = '<pre>' + JSON.stringify(envInfo, null, 2) + '</pre>';
+            console.log('🔧 Environment Info:', envInfo);
+        }
+        
+        function initializeService() {
+            faceDetectionService = new MockFaceDetectionService();
+            checkServiceState();
+        }
+        
+        function checkServiceState() {
+            const state = faceDetectionService.getDebugState();
+            let html = '<pre>' + JSON.stringify(state, null, 2) + '</pre>';
+            
+            // Add status indicators
+            const indicators = [];
+            if (state.isDevelopmentMode) indicators.push('<span class="success">✅ Development Mode</span>');
+            if (state.authenticationState.authenticationComplete) indicators.push('<span class="success">✅ Voter Registered</span>');
+            else indicators.push('<span class="warning">⚠️ No Voter Registered</span>');
+            
+            if (indicators.length > 0) {
+                html = '<div>' + indicators.join(' | ') + '</div>' + html;
+            }
+            
+            document.getElementById('service-state').innerHTML = html;
+            console.log('🔧 Service State:', state);
+        }
+        
+        function registerTestVoter() {
+            faceDetectionService.registerVoterFace('test-voter-123', 'Test Voter', null)
+                .then(result => {
+                    console.log('✅ Voter registration result:', result);
+                    checkServiceState();
+                })
+                .catch(error => {
+                    console.error('❌ Voter registration failed:', error);
+                });
+        }
+        
+        function clearConsole() {
+            console.clear();
+            console.log('🔧 Console cleared - Face Detection Debug Tool ready');
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            checkEnvironment();
+            checkServiceState();
+            console.log('🔧 Face Detection Debug Tool loaded');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+/* VotingSession.css */
+.voting-session-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Start Screen Styles */
+.voting-session-start {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.start-header h2 {
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.start-header p {
+  color: #718096;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.camera-preview {
+  position: relative;
+  display: inline-block;
+  margin: 30px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.voting-webcam {
+  width: 100%;
+  height: auto;
+  max-width: 640px;
+  border-radius: 20px;
+}
+
+.camera-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 20px;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.vote-now-button {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+.vote-now-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+.vote-now-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Active Session Styles */
+.voting-session-active {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.session-header {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.timer-display {
+  text-align: center;
+}
+
+.timer-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.timer-value {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timer-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.security-monitor {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.webcam-small {
+  position: relative;
+}
+
+.security-webcam {
+  width: 320px;
+  height: 240px;
+  border-radius: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.security-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+}
+
+.security-status {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.security-status.monitoring {
+  border: 2px solid #fbbf24;
+}
+
+.security-status.secure {
+  border: 2px solid #10b981;
+}
+
+.security-status.violated {
+  border: 2px solid #ef4444;
+  animation: pulse 1s infinite;
+}
+
+/* Candidates Section */
+.candidates-section {
+  padding: 40px;
+}
+
+.candidates-section h3 {
+  text-align: center;
+  color: #2d3748;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.candidate-card {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.candidate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: #4299e1;
+}
+
+.candidate-card.selected {
+  border-color: #48bb78;
+  background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+  box-shadow: 0 10px 25px rgba(72, 187, 120, 0.2);
+}
+
+.candidate-photo {
+  flex-shrink: 0;
+}
+
+.candidate-photo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e2e8f0;
+}
+
+.candidate-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0aec0;
+}
+
+.candidate-info {
+  flex: 1;
+}
+
+.candidate-info h4 {
+  color: #2d3748;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.party-name {
+  color: #718096;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.party-symbol {
+  background: #4299e1;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-block;
+}
+
+.select-radio {
+  flex-shrink: 0;
+}
+
+.select-radio input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #48bb78;
+}
+
+/* Vote Submit Section */
+.vote-submit-section {
+  background: #f7fafc;
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+}
+
+.submit-vote-btn {
+  background: #a0aec0;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  margin-bottom: 15px;
+}
+
+.submit-vote-btn.ready {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+.submit-vote-btn.ready:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+.submit-vote-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.selection-summary {
+  color: #2d3748;
+  font-size: 1.1rem;
+}
+
+/* Confirmation Modal */
+.confirmation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.confirmation-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header h3 {
+  color: #2d3748;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-content {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.selected-candidate-info {
+  background: #f0fff4;
+  border: 2px solid #48bb78;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+.selected-candidate-info strong {
+  display: block;
+  font-size: 1.2rem;
+  color: #2d3748;
+  margin-bottom: 5px;
+}
+
+.warning-text {
+  color: #e53e3e;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-cancel,
+.btn-confirm {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: #cbd5e0;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+/* Success Screen */
+.vote-success-screen {
+  padding: 60px 40px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.success-animation {
+  margin-bottom: 30px;
+}
+
+.checkmark {
+  font-size: 6rem;
+  animation: bounce 1s ease-in-out;
+}
+
+.vote-success-screen h2 {
+  color: #2d3748;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+.blockchain-receipt {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 30px 0;
+}
+
+.blockchain-receipt h4 {
+  color: #2d3748;
+  margin-bottom: 15px;
+}
+
+.transaction-hash {
+  text-align: left;
+}
+
+.transaction-hash small {
+  color: #718096;
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.transaction-hash code {
+  background: #e2e8f0;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: #2d3748;
+  word-break: break-all;
+  display: block;
+}
+
+.lockout-message {
+  background: #fef5e7;
+  border: 2px solid #f6ad55;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.lockout-message p {
+  color: #c05621;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Error Message */
+.error-message {
+  background: #fed7d7;
+  border: 2px solid #fc8181;
+  border-radius: 10px;
+  padding: 15px;
+  color: #c53030;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -20px, 0);
+  }
+  70% {
+    transform: translate3d(0, -10px, 0);
+  }
+  90% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .session-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .security-webcam {
+    width: 240px;
+    height: 180px;
+  }
+  
+  .candidates-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .candidate-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .timer-value {
+    font-size: 2.5rem;
+  }
+  
+  .vote-success-screen h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .voting-session-container {
+    padding: 10px;
+  }
+  
+  .start-header h2 {
+    font-size: 2rem;
+  }
+  
+  .timer-value {
+    font-size: 2rem;
+  }
+  
+  .candidates-section,
+  .vote-submit-section {
+    padding: 20px;
+  }
+}

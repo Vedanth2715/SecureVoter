@@ -1,0 +1,97 @@
+/* ErrorBoundary.css */
+/* Styles for the error boundary component */
+
+.error-boundary-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.error-boundary-header {
+  margin-bottom: 20px;
+}
+
+.error-boundary-icon {
+  font-size: 64px;
+  color: #dc2626;
+  margin-bottom: 20px;
+}
+
+.error-boundary-title {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.error-boundary-subtitle {
+  font-size: 16px;
+  color: #4b5563;
+  margin-bottom: 30px;
+}
+
+.error-details {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: left;
+  overflow: auto;
+  max-height: 300px;
+}
+
+.error-message {
+  color: #dc2626;
+  font-family: monospace;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error-stack {
+  color: #6b7280;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.error-actions {
+  margin-top: 30px;
+}
+
+.retry-button {
+  background-color: #2b77e5;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: #1a56db;
+}
+
+.contact-support {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.support-link {
+  color: #2b77e5;
+  text-decoration: none;
+}
+
+.support-link:hover {
+  text-decoration: underline;
+}

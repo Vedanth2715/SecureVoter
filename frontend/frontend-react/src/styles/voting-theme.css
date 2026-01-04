@@ -1,0 +1,232 @@
+/* Voting & Election Theme Styles */
+
+:root {
+  /* Patriotic Color Palette */
+  --primary-red: #B22234;
+  --primary-blue: #3C3B6E;
+  --primary-white: #FFFFFF;
+  --accent-gold: #FFD700;
+  --democracy-blue: #0052CC;
+  --freedom-red: #FF4757;
+  
+  /* Voting-specific colors */
+  --ballot-blue: #1E3A8A;
+  --election-gold: #F59E0B;
+  --civic-green: #10B981;
+  --justice-purple: #6366F1;
+  
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+/* Enhanced Hero Section */
+.voting-hero {
+  background: linear-gradient(135deg, var(--ballot-blue) 0%, var(--democracy-blue) 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.voting-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(0, 82, 204, 0.2) 100%);
+  z-index: 1;
+}
+
+.voting-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.voting-hero h1 {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.voting-hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+/* Election Cards */
+.election-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 2rem;
+  margin: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 4px solid var(--election-gold);
+}
+
+.election-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* Voting Buttons */
+.voting-btn {
+  background: linear-gradient(45deg, var(--democracy-blue), var(--ballot-blue));
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,82,204,0.3);
+}
+
+.voting-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,82,204,0.4);
+}
+
+.voting-btn.primary {
+  background: linear-gradient(45deg, var(--primary-red), var(--freedom-red));
+  box-shadow: 0 4px 15px rgba(255,71,87,0.3);
+}
+
+.voting-btn.secondary {
+  background: linear-gradient(45deg, var(--civic-green), #059669);
+  box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+}
+
+/* Progress Indicators */
+.voting-progress {
+  background: #f3f4f6;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.voting-progress-bar {
+  background: linear-gradient(90deg, var(--election-gold), var(--civic-green));
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Patriotic Elements */
+.patriotic-strip {
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--primary-red) 0%, 
+    var(--primary-white) 33%, 
+    var(--primary-blue) 66%, 
+    var(--primary-red) 100%);
+}
+
+.ballot-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: var(--ballot-blue);
+  border-radius: 4px;
+  position: relative;
+}
+
+.ballot-icon::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .voting-hero {
+    padding: 2rem 1rem;
+  }
+  
+  .voting-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .election-card {
+    margin: 0.5rem;
+    padding: 1.5rem;
+  }
+}
+
+/* Animation for voting elements */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Voting Booth Styling */
+.voting-booth {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.voting-booth-header {
+  background: var(--ballot-blue);
+  color: white;
+  padding: 1rem;
+  border-radius: 8px 8px 0 0;
+  margin: -2rem -2rem 2rem -2rem;
+}
+
+/* Election Results Display */
+.results-container {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--election-gold);
+}
+
+.results-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--election-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+}
+
+.results-icon svg {
+  width: 20px;
+  height: 20px;
+  color: white;
+}

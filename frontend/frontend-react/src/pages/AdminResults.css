@@ -1,0 +1,1304 @@
+/* CSS Custom Properties for Theme System */
+:root {
+  /* Light Theme Colors */
+  --bg-primary: #ffffff;          /* Light background */
+  --bg-secondary: #f8f9fa;        /* Light background */
+  --bg-tertiary: #e9ecef;         /* Light background */
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  --text-primary: #1a1a1a;        /* Dark text for light backgrounds */
+  --text-secondary: #4a4a4a;      /* Dark text for light backgrounds */
+  --text-muted: #6c757d;          /* Dark text for light backgrounds */
+  --text-inverse: #ffffff;        /* Light text for dark backgrounds */
+  
+  --border-color: #dee2e6;
+  --border-light: #e9ecef;
+  --border-dark: #adb5bd;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+  
+  --accent-primary: #007bff;
+  --accent-success: #28a745;
+  --accent-warning: #ffc107;
+  --accent-danger: #dc3545;
+  --accent-info: #17a2b8;
+  --accent-gold: #ffd700;
+}
+
+/* Light mode: Ensure dark text on light backgrounds */
+.admin-results-container,
+.results-header,
+.results-content,
+.statistics-section,
+.table-section {
+  color: var(--text-primary);     /* Dark text for light backgrounds */
+}
+
+/* Force inheritance for all child elements */
+.admin-results-container *,
+.results-header *,
+.results-content *,
+.statistics-section *,
+.table-section * {
+  color: inherit;
+}
+
+.results-header h1,
+.subtitle,
+.election-selector label,
+.statistics-section h3,
+.table-section h3 {
+  color: var(--text-primary);     /* Dark text for light backgrounds */
+}
+
+.results-table tbody tr {
+  color: var(--text-primary);     /* Dark text for light backgrounds */
+}
+
+/* Winner section has gold background (light), so use dark text */
+.winner-section,
+.winner-section h2,
+.winner-section .winner-name,
+.winner-section .winner-party,
+.winner-section .winner-votes,
+.winner-section * {
+  color: #1a1a1a !important;      /* Dark text for light gold background */
+}
+
+/* Specific override for winner votes in winner section */
+.winner-section .winner-votes {
+  color: #1a1a1a !important;      /* Dark text for gold background */
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid #1a1a1a;
+}
+
+/* Winner cards have white background (light), so use dark text */
+.winner-card {
+  color: var(--text-primary);     /* Dark text for light background */
+}
+
+/* Winner rows have gold background (light), so use dark text */
+.winner-row,
+.winner-row td {
+  color: #1a1a1a !important;      /* Dark text for light background */
+}
+
+/* Table headers have dark background, so use light text */
+.results-table th {
+  color: var(--text-inverse);     /* Light text for dark background */
+}
+
+/* Dark Theme Colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1e1e1e;          /* Dark background */
+    --bg-secondary: #2a2a2a;        /* Dark background */
+    --bg-tertiary: #3a3a3a;         /* Dark background */
+    --bg-gradient: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+    
+    --text-primary: #ffffff;        /* Light text for dark backgrounds */
+    --text-secondary: #e0e0e0;      /* Light text for dark backgrounds */
+    --text-muted: #b0b0b0;          /* Light text for dark backgrounds */
+    --text-inverse: #000000;        /* Dark text for light backgrounds */
+    
+    --border-color: #404040;
+    --border-light: #4a4a4a;
+    --border-dark: #606060;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+    
+    --accent-primary: #5dade7;
+    --accent-success: #69db7c;
+    --accent-warning: #ffd43b;
+    --accent-danger: #ff7979;
+    --accent-info: #74c0fc;
+    --accent-gold: #ffd43b;
+  }
+  
+  /* Dark mode: Ensure light text on dark backgrounds */
+  .admin-results-container,
+  .results-header,
+  .results-content,
+  .statistics-section,
+  .table-section {
+    color: #ffffff !important;      /* Light text for dark backgrounds */
+  }
+  
+  .results-header h1,
+  .subtitle,
+  .election-selector label,
+  .statistics-section h3,
+  .table-section h3,
+  .loading,
+  .error,
+  .success,
+  .no-results,
+  .stat-label,
+  .stat-value {
+    color: #ffffff !important;      /* Light text for dark backgrounds */
+  }
+  
+  .results-table tbody tr,
+  .results-table tbody td {
+    color: #ffffff !important;      /* Light text for dark backgrounds */
+  }
+  
+  .election-dropdown,
+  .election-selector select {
+    background: transparent !important;
+    color: #ffffff !important;      /* Light text for transparent background */
+  }
+  
+  .election-dropdown option,
+  .election-selector select option {
+    background: transparent !important;
+    color: #ffffff !important;      /* Light text for transparent background */
+  }
+  
+  /* Light backgrounds in dark mode should use dark text */
+  .winner-section {
+    background: linear-gradient(135deg, #d4af37, #f1c40f) !important; /* Light gold background */
+    color: #000000 !important;      /* Dark text for light background */
+  }
+  
+  .winner-section h2,
+  .winner-section .winner-name,
+  .winner-section .winner-party,
+  .winner-section .winner-votes {
+    color: #000000 !important;      /* Dark text for light background */
+  }
+  
+  /* Specific override for winner votes in winner section - dark mode */
+  .winner-section .winner-votes {
+    color: #000000 !important;      /* Dark text for gold background */
+    background: rgba(0, 0, 0, 0.1);
+    border: 2px solid #000000;
+  }
+  
+  .winner-card {
+    background: transparent !important;
+    color: #ffffff !important;      /* Light text for transparent background */
+  }
+  
+  .winner-card .winner-name,
+  .winner-card .winner-party,
+  .winner-card .winner-votes {
+    color: #ffffff !important;      /* Light text for transparent background */
+  }
+  
+  /* Winner card votes specific styling in dark mode */
+  .winner-card .winner-votes {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffffff;
+    color: #ffffff !important;
+  }
+  
+  .winner-row,
+  .winner-row td {
+    background: linear-gradient(135deg, #ffd700, #ffeaa7) !important; /* Light background */
+    color: #000000 !important;      /* Dark text for light background */
+  }
+  
+  /* Force all text elements to be visible in dark mode */
+  .statistics-section *,
+  .table-section *,
+  .results-content * {
+    color: inherit !important;
+  }
+  
+  /* Specific overrides for elements that might have dark text */
+  .candidate-cell,
+  .votes-cell,
+  .percentage-cell,
+  .rank-cell {
+    color: #ffffff !important;      /* Light text for dark backgrounds */
+    background: transparent !important;
+  }
+  
+  .rank-cell:hover,
+  .rank-cell:focus,
+  .rank-cell:active {
+    background: transparent !important;
+    color: #ffffff !important;
+  }
+  
+  /* Statistics section specific fixes */
+  .statistics-section {
+    background: transparent !important;
+    color: #ffffff !important;
+  }
+  
+  .stat-item {
+    background: transparent !important;
+    color: #ffffff !important;
+  }
+  
+  .stat-item * {
+    color: #ffffff !important;
+  }
+}
+
+.admin-results-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.admin-results-container h1 {
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: none;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  border: none;
+  transition: all 0.3s ease;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.results-header:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.results-header > div:first-child {
+  flex: 1;
+  min-width: 300px;
+}
+
+.results-header h1 {
+  color: var(--text-primary) !important;
+  margin: 0 0 1rem 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.election-selector {
+  margin-bottom: 2rem;
+}
+
+.election-selector label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.election-dropdown,
+.election-selector select {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  background: transparent;               /* Transparent background */
+  color: var(--text-primary);            /* Dark/Light text based on theme */
+  min-width: 350px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+.election-dropdown option,
+.election-selector select option {
+  background: transparent;               /* Transparent background */
+  color: var(--text-primary);            /* Dark/Light text based on theme */
+}
+
+.election-dropdown:focus,
+.election-selector select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.election-dropdown:hover,
+.election-selector select:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.publish-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.publish-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.publish-status.published {
+  color: var(--accent-success);
+}
+
+.publish-status.unpublished {
+  color: var(--text-muted);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary);
+  filter: brightness(110%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--text-muted);
+  color: var(--text-inverse);
+}
+
+.btn-secondary:hover {
+  background: var(--text-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.results-content {
+  background: transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.results-content:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+/* Winner Section Styles */
+.winner-section {
+  background: linear-gradient(135deg, var(--accent-gold), #ffed4a);
+  padding: 3rem;
+  text-align: center;
+  border-bottom: 4px solid var(--accent-warning);
+  margin-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.winner-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.winner-section h2 {
+  color: #1a1a1a !important;              /* Always dark text for gold background */
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.winners-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.winner-card {
+  background: transparent;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: none;
+  min-width: 220px;
+  border: 3px solid var(--accent-gold);
+  transform: scale(1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.winner-card:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.winner-card::before {
+  content: '🏆';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 2rem;
+  opacity: 0.1;
+  transform: rotate(15deg);
+}
+
+.winner-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);             /* Theme-aware text color */
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.winner-party {
+  color: var(--text-muted);               /* Theme-aware text color */
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.winner-votes {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary) !important;  /* Use primary text color for better visibility */
+  background: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+  border: 2px solid var(--accent-success);
+}
+
+/* Statistics Section */
+.statistics-section {
+  padding: 3rem;
+  background: transparent;
+  border-bottom: none;
+  position: relative;
+}
+
+.statistics-section::before {
+  content: '📊';
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  font-size: 3rem;
+  opacity: 0.1;
+}
+
+.statistics-section h3 {
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  position: relative;
+}
+
+.statistics-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-info));
+  border-radius: 2px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-item {
+  background: transparent;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: none;
+  border-left: 4px solid var(--accent-primary);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: visible;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-left-color: var(--accent-success);
+}
+
+.stat-item:nth-child(2) { border-left-color: var(--accent-success); }
+.stat-item:nth-child(3) { border-left-color: var(--accent-warning); }
+.stat-item:nth-child(4) { border-left-color: var(--accent-danger); }
+.stat-item:nth-child(5) { border-left-color: var(--accent-info); }
+.stat-item:nth-child(6) { border-left-color: var(--accent-gold); }
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05));
+  border-radius: 0 16px 0 40px;
+}
+
+.stat-label {
+  display: block;
+  color: var(--text-secondary);          /* Dark/Light text based on theme */
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  word-wrap: break-word;
+  flex-shrink: 0;
+}
+
+/* Ensure stat labels are visible in both themes */
+@media (prefers-color-scheme: dark) {
+  .stat-label {
+    color: #e0e0e0;                      /* Light text for dark backgrounds */
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .stat-label {
+    color: #4a4a4a;                      /* Dark text for light backgrounds */
+  }
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  word-wrap: break-word;
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Only apply gradient in light mode to avoid dark mode text issues */
+@media (prefers-color-scheme: light) {
+  .stat-value {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-info));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Enhanced Table Styles */
+.table-section {
+  padding: 3rem;
+  background: transparent;
+}
+
+.table-section h3 {
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.table-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+  border-radius: 2px;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: none;
+  margin-top: 1rem;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.results-table * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.results-table th,
+.results-table td {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.results-table td:focus,
+.results-table td:active,
+.results-table td:hover {
+  background: transparent !important;
+  outline: none;
+}
+
+.results-table th {
+  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  color: var(--text-inverse);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.results-table th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-primary);
+}
+
+.results-table tbody tr {
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.results-table tbody tr:hover {
+  background: transparent;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.results-table tbody tr:focus,
+.results-table tbody tr:active,
+.results-table tbody tr:focus-within {
+  background: transparent !important;
+  outline: none;
+  box-shadow: none;
+}
+
+.winner-row {
+  background: linear-gradient(135deg, var(--accent-gold), #ffeaa7) !important;
+  border-left: 6px solid var(--accent-warning);
+  color: #1a1a1a !important;
+  font-weight: 700;
+}
+
+.winner-row td {
+  color: #1a1a1a !important;
+}
+
+.winner-row:hover {
+  background: linear-gradient(135deg, #ffd700, #ffed4a) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: none !important;
+}
+
+.winner-row:hover td {
+  color: #1a1a1a !important;
+}
+
+.winner-row:focus,
+.winner-row:active,
+.winner-row:focus-within {
+  background: linear-gradient(135deg, var(--accent-gold), #ffeaa7) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.winner-row:focus td,
+.winner-row:active td {
+  color: #1a1a1a !important;
+  background: transparent !important;
+}
+
+.winner-row .rank-cell,
+.winner-row:hover .rank-cell,
+.winner-row:focus .rank-cell,
+.winner-row:active .rank-cell {
+  background: transparent !important;
+  color: #1a1a1a !important;
+}
+
+.rank-cell {
+  font-size: 1.5rem;
+  text-align: center;
+  width: 100px;
+  font-weight: 800;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.rank-cell:hover,
+.rank-cell:focus,
+.rank-cell:active,
+.rank-cell:focus-within {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.candidate-cell {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.votes-cell {
+  font-weight: 700;
+  color: var(--accent-success);
+  font-size: 1.1rem;
+}
+
+.percentage-cell {
+  font-weight: 700;
+  color: var(--accent-warning);
+  font-size: 1.1rem;
+}
+
+.status-cell {
+  text-align: center;
+}
+
+.winner-badge {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-warning));
+  color: var(--text-inverse);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: var(--shadow-md);
+  animation: pulse 2s infinite;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: var(--shadow-md); }
+  50% { transform: scale(1.1); box-shadow: var(--shadow-lg); }
+  100% { transform: scale(1); box-shadow: var(--shadow-md); }
+}
+
+.hash {
+  font-family: 'Courier New', monospace;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9em;
+  border: 1px solid var(--border-light);
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-primary);            /* Dark/Light text based on theme */
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: transparent;
+  border-radius: 16px;
+  margin: 2rem 0;
+  box-shadow: none;
+}
+
+.loading::before {
+  content: '⏳';
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  color: var(--accent-danger);
+  background: transparent;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--accent-danger);
+  box-shadow: none;
+  border: 1px solid var(--accent-danger);
+}
+
+.success {
+  color: var(--accent-success);
+  background: transparent;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--accent-success);
+  box-shadow: none;
+  border: 1px solid var(--accent-success);
+}
+
+.no-results {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  background: transparent;
+  border-radius: 16px;
+  margin: 2rem 0;
+  box-shadow: none;
+}
+
+.no-results::before {
+  content: '🗳️';
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-inverse);
+  background: var(--accent-primary);
+  border-radius: 20px;
+  margin-left: 0.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.publish-btn {
+  background: linear-gradient(135deg, var(--accent-success), #20c997);
+  color: var(--text-inverse);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.publish-btn:hover {
+  background: linear-gradient(135deg, #218838, #1aa085);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.unpublish-btn {
+  background: linear-gradient(135deg, var(--accent-danger), #c82333);
+  color: var(--text-inverse);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.unpublish-btn:hover {
+  background: linear-gradient(135deg, #c82333, #bd2130);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.publish-info {
+  background: transparent;
+  color: var(--text-primary) !important;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid var(--accent-warning);
+  box-shadow: none;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.info-banner {
+  background: linear-gradient(135deg, var(--accent-info), #bee5eb);
+  color: var(--text-inverse);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--accent-info);
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  font-size: 1rem;
+}
+
+.subtitle {
+  color: var(--text-primary) !important;
+  font-size: 1rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.error-message {
+  background: var(--bg-primary);
+  color: var(--accent-danger);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--accent-danger);
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .admin-results-container {
+    padding: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-results-container {
+    padding: 1rem;
+    margin: 0;
+  }
+  
+  .results-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+  
+  .results-header > div:first-child {
+    min-width: auto;
+  }
+  
+  .header-actions {
+    align-items: stretch;
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .publish-info {
+    white-space: normal;
+    text-align: left;
+  }
+  
+  .election-dropdown,
+  .election-selector select {
+    min-width: 100%;
+    max-width: 100%;
+  }
+  
+  .publish-btn,
+  .unpublish-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 1.25rem;
+    font-size: 1.1rem;
+  }
+  
+  .winner-section {
+    padding: 2rem 1rem;
+  }
+  
+  .winner-section h2 {
+    font-size: 2rem;
+  }
+  
+  .winners-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  
+  .winner-card {
+    min-width: 100%;
+    max-width: 300px;
+  }
+  
+  .statistics-section {
+    padding: 2rem 1rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .stat-item {
+    padding: 1.5rem 1rem;
+    min-height: 100px;
+  }
+  
+  .stat-label {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  .table-section {
+    padding: 2rem 1rem;
+  }
+  
+  .results-table {
+    font-size: 0.9rem;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .results-table th,
+  .results-table td {
+    padding: 0.75rem 0.5rem;
+    min-width: 100px;
+  }
+  
+  .candidate-cell {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-results-container {
+    padding: 0.5rem;
+  }
+  
+  .results-header {
+    padding: 1rem;
+  }
+  
+  .winner-section {
+    padding: 1.5rem 0.5rem;
+  }
+  
+  .winner-section h2 {
+    font-size: 1.5rem;
+  }
+  
+  .statistics-section,
+  .table-section {
+    padding: 1.5rem 0.5rem;
+  }
+  
+  .stat-item {
+    padding: 1.25rem 0.75rem;
+    min-height: 90px;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  
+  .stat-value {
+    font-size: 1.3rem;
+  }
+  
+  .winner-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .winner-name {
+    font-size: 1.3rem;
+  }
+  
+  .results-table th,
+  .results-table td {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  
+  .rank-cell {
+    width: 60px;
+    font-size: 1.2rem;
+  }
+  
+  .publish-btn,
+  .unpublish-btn {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Dark mode specific responsive adjustments */
+@media (prefers-color-scheme: dark) and (max-width: 768px) {
+  .results-table {
+    border: 1px solid var(--border-color);
+  }
+  
+  .winner-section {
+    background: linear-gradient(135deg, #b8860b, #daa520);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.4);
+  }
+  
+  .results-table th,
+  .winner-badge,
+  .publish-btn,
+  .unpublish-btn {
+    border: 2px solid currentColor;
+  }
+  
+  .winner-section {
+    border: 3px solid var(--text-inverse);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .loading::before {
+    animation: none;
+  }
+  
+  .winner-badge {
+    animation: none;
+  }
+  
+  .winner-section::before {
+    animation: none;
+  }
+}
+
+ 

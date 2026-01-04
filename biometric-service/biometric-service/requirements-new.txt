@@ -1,0 +1,28 @@
+# Modern Biometric Service Requirements - No dlib dependency
+# Core Flask Dependencies
+flask>=3.0.0
+flask-cors>=4.0.0
+flask-limiter>=3.0.0
+werkzeug>=3.0.0
+
+# Computer Vision and ML (Essential)
+opencv-python>=4.8.0
+numpy>=1.24.0,<2.0
+pillow>=10.0.0
+
+# Machine Learning
+scikit-learn>=1.3.0
+
+# Modern Face Recognition (replaces dlib)
+mediapipe>=0.10.0
+
+# Networking and API
+requests>=2.31.0
+psutil>=5.9.0
+
+# Configuration and Utilities
+python-dateutil>=2.8.0
+
+# Optional Deep Learning (install if possible)
+torch>=2.0.0
+torchvision>=0.15.0

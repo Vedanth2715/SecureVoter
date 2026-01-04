@@ -1,0 +1,35 @@
+/* Fallback styles for missing images - ensures proper styling without broken image references */
+.voting-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0052cc 100%);
+  position: relative;
+}
+
+.voting-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(0, 82, 204, 0.2) 100%);
+  z-index: 1;
+}
+
+/* Ensure images display properly */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive image handling */
+.voting-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.voting-image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

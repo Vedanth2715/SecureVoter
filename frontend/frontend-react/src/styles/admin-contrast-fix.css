@@ -1,0 +1,534 @@
+/* 
+ * Admin Contrast Fix CSS - COMPREHENSIVE SOLUTION
+ * This file ensures proper text contrast across all admin pages
+ * RULE: Light backgrounds → Dark text, Dark backgrounds → Light text
+ */
+
+/* GLOBAL CONTRAST ENFORCEMENT */
+
+/* Force dark text on ALL light backgrounds */
+.admin-dashboard-container,
+.admin-results-container,
+.admin-elections-container,
+.admin-candidates-container,
+.admin-monitoring-container {
+  color: #1a1a1a !important;
+}
+
+/* Light background elements MUST have dark text */
+.admin-dashboard-container *:not(.btn):not([class*="btn"]):not(.logout-btn),
+.admin-results-container *:not(.btn):not([class*="btn"]),
+.admin-elections-container *:not(.btn):not([class*="btn"]),
+.admin-candidates-container *:not(.btn):not([class*="btn"]),
+.admin-monitoring-container *:not(.btn):not([class*="btn"]) {
+  color: #1a1a1a !important;
+}
+
+/* White and light backgrounds - FORCE dark text */
+[style*="background: white"],
+[style*="background-color: white"],
+[style*="background: #f"],
+[style*="background-color: #f"],
+.stat-card,
+.summary-item,
+.analytics-card,
+.form-section,
+.elections-form,
+.candidate-form,
+.monitoring-card,
+.results-content {
+  background-color: white !important;
+  color: #1a1a1a !important;
+}
+
+[style*="background: white"] *,
+[style*="background-color: white"] *,
+[style*="background: #f"] *,
+[style*="background-color: #f"] *,
+.stat-card *,
+.summary-item *,
+.analytics-card *,
+.form-section *,
+.elections-form *,
+.candidate-form *,
+.monitoring-card *,
+.results-content * {
+  color: #1a1a1a !important;
+}
+
+/* Dark backgrounds MUST have light text */
+[style*="background: #2"],
+[style*="background: #3"],
+[style*="background: #4"],
+[style*="background: #5"],
+[style*="background: #6"],
+[style*="background-color: #2"],
+[style*="background-color: #3"],
+[style*="background-color: #4"],
+[style*="background-color: #5"],
+[style*="background-color: #6"],
+.header,
+.dark-section,
+.table-header,
+.navbar-dark {
+  color: white !important;
+}
+
+[style*="background: #2"] *,
+[style*="background: #3"] *,
+[style*="background: #4"] *,
+[style*="background: #5"] *,
+[style*="background: #6"] *,
+[style*="background-color: #2"] *,
+[style*="background-color: #3"] *,
+[style*="background-color: #4"] *,
+[style*="background-color: #5"] *,
+[style*="background-color: #6"] *,
+.header *,
+.dark-section *,
+.table-header *,
+.navbar-dark * {
+  color: white !important;
+}
+
+/* EMERGENCY CONTRAST OVERRIDES - Catch everything */
+
+/* ALL headings, paragraphs, spans, divs in admin sections */
+[class*="admin-"] h1,
+[class*="admin-"] h2,
+[class*="admin-"] h3,
+[class*="admin-"] h4,
+[class*="admin-"] h5,
+[class*="admin-"] h6,
+[class*="admin-"] p,
+[class*="admin-"] span:not(.logout-btn):not([class*="btn"]),
+[class*="admin-"] div:not(.logout-btn):not([class*="btn"]),
+[class*="admin-"] td,
+[class*="admin-"] li {
+  color: #1a1a1a !important;
+}
+
+/* Force dark text on light card backgrounds */
+.card,
+.panel,
+.box,
+.container,
+.section {
+  background-color: white !important;
+  color: #1a1a1a !important;
+}
+
+.card *,
+.panel *,
+.box *,
+.container *,
+.section * {
+  color: #1a1a1a !important;
+}
+
+/* Specific fixes for common contrast issues */
+
+/* White cards and containers */
+.stat-card,
+.summary-item,
+.results-content,
+.elections-form,
+.candidate-form,
+.monitoring-card {
+  background: white;
+}
+
+.stat-card h3,
+.stat-card p,
+.summary-item h3,
+.summary-item p {
+  color: #1a1a1a !important;
+  font-weight: 600 !important;
+}
+
+/* Additional stat card fixes */
+.stat-card * {
+  color: #1a1a1a !important;
+}
+
+.stat-card .stat-badge {
+  color: white !important;
+}
+
+.stat-card .stat-detail {
+  color: #6c757d !important;
+}
+
+.stat-card .health-status {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+/* Light gray backgrounds */
+.statistics-section,
+.dashboard-summary,
+.form-section {
+  background: #f8f9fa;
+}
+
+.statistics-section *,
+.dashboard-summary *,
+.form-section * {
+  color: #1a1a1a !important;
+}
+
+/* Form labels and inputs - comprehensive fix */
+label,
+.form-label,
+.election-selector label,
+.candidate-label,
+.form-group label,
+.register-header label,
+.admin-register-container label,
+.admin-elections-container label,
+.admin-candidates-container label,
+.admin-monitoring-container label,
+.admin-results-container label {
+  color: #1a1a1a !important;
+  font-weight: 600 !important;
+}
+
+/* Input fields and selects */
+input,
+select,
+textarea,
+.form-input,
+.election-dropdown,
+.candidate-dropdown {
+  color: #1a1a1a !important;
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Form sections and containers */
+.form-section,
+.elections-form,
+.candidate-form,
+.register-form,
+.monitoring-form {
+  background: white !important;
+}
+
+.form-section *,
+.elections-form *,
+.candidate-form *,
+.register-form *,
+.monitoring-form * {
+  color: #1a1a1a !important;
+}
+
+/* Form section headings */
+.form-section h2,
+.form-section h3,
+.elections-form h2,
+.elections-form h3 {
+  color: #1e293b !important;
+  font-weight: 700 !important;
+}
+
+/* Form descriptions and helper text */
+.form-section p,
+.form-description,
+.helper-text {
+  color: #64748b !important;
+}
+
+/* Table headers (dark backgrounds) */
+.results-table th,
+[style*="background: #343a40"] *,
+[style*="background-color: #343a40"] * {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* Loading and status messages */
+.loading,
+.no-elections,
+.no-candidates,
+.no-data,
+.subtitle,
+.status-text {
+  color: #2d3436 !important;
+  font-weight: 600 !important;
+}
+
+/* Statistics values and important numbers */
+.stat-value,
+.vote-count,
+.candidate-count,
+.election-count {
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+}
+
+/* Info boxes and banners */
+.publish-info,
+.info-banner,
+.status-banner {
+  color: #2d3436 !important;
+  font-weight: 600 !important;
+}
+
+/* Candidate and election titles - comprehensive */
+.election-title,
+.candidate-name,
+.section-title,
+.admin-elections-header h1,
+.admin-candidates-header h1,
+.register-header h1,
+.winner-name,
+.winner-votes {
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+}
+
+/* Election and candidate list items */
+.election-item,
+.candidate-item {
+  background: white !important;
+}
+
+.election-item *,
+.candidate-item * {
+  color: #1a1a1a !important;
+}
+
+/* Secondary text (descriptions, metadata) */
+.election-candidates,
+.candidate-details,
+.metadata-text,
+.description-text {
+  color: #2d3436 !important;
+  font-weight: 500 !important;
+}
+
+/* Button text contrast - comprehensive */
+.btn-light,
+.btn-outline,
+[class*="btn"][style*="background: #f"] {
+  color: #1a1a1a !important;
+}
+
+.btn-dark,
+[class*="btn"][style*="background: #3"] {
+  color: white !important;
+}
+
+/* All admin button types */
+.btn-primary {
+  color: white !important;
+  background-color: #007bff !important;
+}
+
+.btn-secondary {
+  color: white !important;
+  background-color: #6c757d !important;
+}
+
+.btn-success {
+  color: white !important;
+  background-color: #28a745 !important;
+}
+
+.btn-danger,
+.delete-button {
+  color: #dc2626 !important;
+  background-color: #fee2e2 !important;
+}
+
+.create-button,
+.submit-button,
+.save-button {
+  color: white !important;
+  background-color: #2b77e5 !important;
+}
+
+.edit-button {
+  color: #1f2937 !important;
+  background-color: #f3f4f6 !important;
+}
+
+/* Logout button specific styling */
+.logout-btn,
+.logout-btn-orange,
+.logout-btn-dark,
+.logout-btn-gray {
+  color: white !important;
+  font-weight: 600 !important;
+  border: none !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover,
+.logout-btn-orange:hover,
+.logout-btn-dark:hover,
+.logout-btn-gray:hover {
+  color: white !important;
+  transform: translateY(-2px);
+}
+
+/* Dropdown and select elements */
+select,
+.election-dropdown,
+.candidate-dropdown {
+  color: #1a1a1a !important;
+  font-weight: 500 !important;
+}
+
+/* Table content */
+.results-table td {
+  color: #1a1a1a !important;
+}
+
+/* Winner and success states */
+.winner-name,
+.winner-votes {
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+}
+
+/* Error and warning messages have their own contrast rules */
+.error-message {
+  color: #721c24 !important; /* Dark red on light red background */
+}
+
+.success-message {
+  color: #155724 !important; /* Dark green on light green background */
+}
+
+.warning-message {
+  color: #856404 !important; /* Dark yellow on light yellow background */
+}
+
+/* NUCLEAR OPTION - Override any light text colors */
+[class*="admin-"] [style*="color: #f"],
+[class*="admin-"] [style*="color: #e"],
+[class*="admin-"] [style*="color: #d"],
+[class*="admin-"] [style*="color: #c"],
+[class*="admin-"] [style*="color: #b"],
+[class*="admin-"] [style*="color: #a"],
+[class*="admin-"] [style*="color: #9"],
+[class*="admin-"] [style*="color: white"],
+[class*="admin-"] [style*="color: rgba(255"],
+[class*="admin-"] .text-light,
+[class*="admin-"] .text-white,
+[class*="admin-"] .text-muted {
+  color: #1a1a1a !important;
+}
+
+/* Force dark text for specific problematic classes */
+.text-info,
+.text-primary,
+.text-secondary {
+  color: #1a1a1a !important;
+}
+
+/* Force white text ONLY for buttons and dark backgrounds */
+.btn:not(.btn-light):not(.btn-outline),
+[class*="btn"]:not(.btn-light):not(.btn-outline),
+.logout-btn,
+.header,
+.navbar-dark,
+[class*="bg-dark"],
+[class*="bg-primary"],
+[class*="bg-secondary"] {
+  color: white !important;
+}
+
+/* Analytics Section Specific Fixes */
+.analytics-section,
+.analytics-section * {
+  /* Ensure high contrast for analytics */
+}
+
+.analytics-section h2 {
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+}
+
+.analytics-card {
+  background: white !important;
+  color: #1a1a1a !important;
+}
+
+.analytics-card h3 {
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+.analytics-card .metric .label {
+  color: #2d3436 !important;
+  font-weight: 600 !important;
+}
+
+.analytics-card .metric .value {
+  color: #667eea !important;
+  font-weight: 700 !important;
+  background-color: #f8f9ff !important;
+  border: 1px solid #e6ebff !important;
+}
+
+.analytics-content,
+.analytics-content * {
+  color: inherit !important;
+}
+
+/* Ensure metric labels and values have proper contrast */
+.metric {
+  border-bottom: 1px solid #f1f3f4 !important;
+}
+
+.metric .label {
+  color: #2d3436 !important;
+}
+
+.metric .value {
+  color: #667eea !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  /* Ensure mobile text remains readable - but exclude buttons */
+  [class*="admin-"] p,
+  [class*="admin-"] span,
+  [class*="admin-"] div:not([class*="btn"]):not(.logout-btn) {
+    font-weight: 500 !important;
+  }
+  
+  .stat-card p,
+  .stat-value,
+  .election-title {
+    font-weight: 700 !important;
+  }
+  
+  /* Ensure logout button styles are preserved on mobile */
+  .logout-btn,
+  .logout-btn-orange,
+  .logout-btn-dark,
+  .logout-btn-gray {
+    font-weight: 600 !important;
+    color: white !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  [class*="admin-"] * {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+  
+  .results-table th,
+  [style*="background: #343a40"] *,
+  .header * {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+}

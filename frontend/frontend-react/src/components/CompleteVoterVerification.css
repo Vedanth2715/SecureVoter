@@ -1,0 +1,312 @@
+/* CompleteVoterVerification.css */
+/* Styles for the complete voter verification component */
+
+.complete-verification-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.verification-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.verification-header h2 {
+  color: #1a365d;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.verification-header p {
+  color: #4b5563;
+  font-size: 16px;
+}
+
+.verification-step {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: #2b77e5;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.step-title h3 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 18px;
+}
+
+/* Biometric verification styles */
+.webcam-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.webcam-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.liveness-instructions {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #e0f2fe;
+  border-radius: 6px;
+  color: #0369a1;
+  font-weight: 500;
+}
+
+.liveness-challenge-icon {
+  font-size: 24px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.verification-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.verify-face-button,
+.verify-liveness-button {
+  padding: 10px 20px;
+  background-color: #2b77e5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.verify-face-button:hover,
+.verify-liveness-button:hover {
+  background-color: #1a56db;
+}
+
+.verify-face-button:disabled,
+.verify-liveness-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* OTP verification styles */
+.otp-verification-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.mobile-input-container {
+  margin-bottom: 20px;
+}
+
+.mobile-input-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.mobile-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.mobile-input:focus {
+  outline: none;
+  border-color: #2b77e5;
+  box-shadow: 0 0 0 2px rgba(43, 119, 229, 0.2);
+}
+
+.send-otp-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #2b77e5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.send-otp-button:hover {
+  background-color: #1a56db;
+}
+
+.send-otp-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.otp-input-container {
+  margin-top: 20px;
+}
+
+.otp-input-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.otp-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: #2b77e5;
+  box-shadow: 0 0 0 2px rgba(43, 119, 229, 0.2);
+}
+
+.verify-otp-button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #2b77e5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.verify-otp-button:hover {
+  background-color: #1a56db;
+}
+
+.verify-otp-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Completed verification styles */
+.verification-completed {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.success-icon {
+  font-size: 64px;
+  color: #10b981;
+  margin-bottom: 20px;
+}
+
+.verification-completed h3 {
+  color: #1f2937;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.verification-completed p {
+  color: #4b5563;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.continue-button {
+  padding: 10px 20px;
+  background-color: #2b77e5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.continue-button:hover {
+  background-color: #1a56db;
+}
+
+/* Status messages */
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.success-message {
+  color: #047857;
+  background-color: #d1fae5;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Loading indicator */
+.loading-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #6b7280;
+}
+
+.loading-spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #2b77e5;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

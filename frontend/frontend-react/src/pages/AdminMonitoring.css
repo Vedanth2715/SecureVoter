@@ -1,0 +1,145 @@
+.admin-monitoring-container {
+  padding: 24px;
+}
+
+.monitoring-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.monitoring-header h1 {
+  margin: 0;
+  color: #1f3a5f;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.active-election-info {
+  margin: 0;
+  font-size: 14px;
+  color: #486581;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.active-election-info strong {
+  color: #1f3a5f;
+}
+
+.active-election-info .status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.active-election-info .status.active {
+  background: #c6f6d5;
+  color: #2f855a;
+}
+
+.active-election-info .status.paused {
+  background: #fed7d7;
+  color: #c53030;
+}
+
+.header-actions .pause-btn {
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.header-actions .pause-btn.paused {
+  background: #a33b3b;
+}
+
+.header-actions .pause-btn:disabled {
+  background: #cbd5e0;
+  color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #f7f9fc;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.stat-title {
+  font-size: 14px;
+  color: #486581;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  color: #1f3a5f;
+  font-weight: 700;
+}
+
+.stat-value.success {
+  color: #2f855a;
+}
+
+.stat-value.danger {
+  color: #c53030;
+}
+
+.alerts-section h2 {
+  color: #1f3a5f;
+}
+
+.alerts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.alert-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #a0aec0;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.alert-item.info { border-left-color: #3182ce; }
+.alert-item.warn { border-left-color: #d69e2e; }
+.alert-item.error { border-left-color: #e53e3e; }
+
+.alert-time { color: #718096; font-size: 12px; }
+.alert-message { color: #2d3748; }
+
+.error-message {
+  background: #fde8e8;
+  color: #9b2c2c;
+  border: 1px solid #feb2b2;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+ 

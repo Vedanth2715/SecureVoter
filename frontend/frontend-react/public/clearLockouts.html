@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Vote Lockouts - SecureVoter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        button {
+            background: #ffd700;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #ffed4a;
+            transform: translateY(-2px);
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .success {
+            background: rgba(40, 167, 69, 0.8);
+        }
+        .info {
+            background: rgba(23, 162, 184, 0.8);
+        }
+        pre {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 SecureVoter Development Tools</h1>
+        <h2>Clear Vote Lockouts & Rate Limits</h2>
+        
+        <p>This tool clears all voting lockouts and rate limits from your browser's local storage.</p>
+        
+        <div id="status"></div>
+        
+        <button onclick="clearFrontendData()">Clear Frontend Lockouts</button>
+        <button onclick="clearBackendLimits()">Clear Backend Rate Limits</button>
+        <button onclick="clearAll()">Clear Everything</button>
+        <button onclick="showStorageInfo()">Show Storage Info</button>
+        
+        <div id="info"></div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function clearFrontendData() {
+            const keysCleared = [];
+            const allKeys = Object.keys(localStorage);
+            
+            // Clear vote lockout related keys
+            const lockoutKeys = allKeys.filter(key => 
+                key.includes('vote_lockout') || 
+                key.includes('temp_vote_lock') || 
+                key.includes('voting_session') ||
+                key.includes('voting_status')
+            );
+            
+            lockoutKeys.forEach(key => {
+                localStorage.removeItem(key);
+                keysCleared.push(key);
+            });
+            
+            if (keysCleared.length > 0) {
+                showStatus(`✅ Cleared ${keysCleared.length} frontend lockout keys:<br><pre>${keysCleared.join('\\n')}</pre>`, 'success');
+            } else {
+                showStatus('ℹ️ No frontend lockout keys found to clear.', 'info');
+            }
+        }
+
+        async function clearBackendLimits() {
+            try {
+                showStatus('🔄 Clearing backend rate limits...', 'info');
+                
+                const response = await fetch('/api/dev/clear-rate-limits', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStatus(`✅ Backend rate limits cleared successfully!<br><pre>${JSON.stringify(result, null, 2)}</pre>`, 'success');
+                } else {
+                    showStatus(`❌ Failed to clear backend rate limits:<br><pre>${JSON.stringify(result, null, 2)}</pre>`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Error clearing backend rate limits: ${error.message}`, 'error');
+            }
+        }
+
+        async function clearAll() {
+            showStatus('🔄 Clearing both frontend and backend...', 'info');
+            
+            // Clear frontend first
+            clearFrontendData();
+            
+            // Then clear backend
+            await clearBackendLimits();
+            
+            showStatus('✅ All lockouts and rate limits cleared! You can now try voting again.', 'success');
+        }
+
+        function showStorageInfo() {
+            const allKeys = Object.keys(localStorage);
+            const relevantKeys = allKeys.filter(key => 
+                key.includes('vote') || 
+                key.includes('user') || 
+                key.includes('session') ||
+                key.includes('token')
+            );
+            
+            let info = '<h3>Relevant LocalStorage Keys:</h3>';
+            if (relevantKeys.length > 0) {
+                info += '<pre>' + relevantKeys.map(key => {
+                    const value = localStorage.getItem(key);
+                    const preview = value.length > 100 ? value.substring(0, 100) + '...' : value;
+                    return `${key}: ${preview}`;
+                }).join('\\n') + '</pre>';
+            } else {
+                info += '<p>No relevant keys found in localStorage.</p>';
+            }
+            
+            document.getElementById('info').innerHTML = info;
+        }
+
+        // Show initial status
+        showStatus('Ready to clear lockouts and rate limits.', 'info');
+    </script>
+</body>
+</html>

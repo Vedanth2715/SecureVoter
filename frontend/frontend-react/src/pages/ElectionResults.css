@@ -1,0 +1,702 @@
+.results-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 1rem;
+}
+
+.loading-state,
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.loading-content,
+.error-content {
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  padding: 3rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+}
+
+.spinner-modern {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e3f2fd;
+  border-top: 4px solid #2196f3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-icon {
+  color: #f44336;
+  margin-bottom: 1rem;
+}
+
+.error-content h2 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.error-content p {
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.back-button {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  background: #1976d2;
+  transform: translateY(-2px);
+}
+
+.results-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.results-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-nav-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.back-nav-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.election-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.trophy-icon {
+  font-size: 3rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.title-content h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.title-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0.5rem 0 0 0;
+}
+
+.results-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+/* Enhanced Winner Announcement - matching admin style */
+.winner-announcement {
+  background: linear-gradient(135deg, #ffd700, #ffed4a);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid #f39c12;
+}
+
+.winner-crown {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.winner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.winner-title {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  font-weight: 700;
+}
+
+.winner-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 3px solid #ffd700;
+}
+
+.winner-photo {
+  flex-shrink: 0;
+}
+
+.winner-photo img,
+.winner-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffd700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.winner-avatar {
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.winner-details {
+  text-align: left;
+}
+
+.winner-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000 !important;
+  margin: 0 0 0.5rem 0;
+}
+
+.winner-party {
+  font-size: 1.2rem;
+  color: #000 !important;
+  font-style: italic;
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+
+.winner-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.vote-count,
+.vote-percentage {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000 !important;
+}
+
+/* Enhanced Statistics Dashboard - matching admin style */
+.statistics-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 3rem 2rem;
+  background: #f8f9fa;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  border-left: 4px solid #007bff;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card.total-votes {
+  border-left-color: #4caf50;
+}
+
+.stat-card.total-candidates {
+  border-left-color: #ff9800;
+}
+
+.stat-card.participation {
+  border-left-color: #9c27b0;
+}
+
+.stat-card.announced-date {
+  border-left-color: #f44336;
+}
+
+.stat-icon {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #000 !important;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #000 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Enhanced Detailed Results */
+.detailed-results {
+  padding: 3rem 2rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #000;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.results-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.candidate-result-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  border-bottom: 1px solid #eee;
+  transition: all 0.2s ease;
+}
+
+.candidate-result-row:hover {
+  background: #f8f9fa;
+  transform: scale(1.01);
+}
+
+.candidate-result-row:last-child {
+  border-bottom: none;
+}
+
+.candidate-result-row.winner-row {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border-left: 4px solid #ffd700;
+}
+
+.position-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
+}
+
+.winner-badge,
+.second-badge,
+.third-badge {
+  font-size: 2.5rem;
+  animation: bounce-subtle 1s ease-in-out infinite alternate;
+}
+
+@keyframes bounce-subtle {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.position-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  background: #e0e0e0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.candidate-info-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.candidate-photo-small img,
+.candidate-avatar-small {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.candidate-avatar-small {
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c3e50;
+}
+
+.candidate-name-small {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 0.5rem 0;
+}
+
+.candidate-party-small {
+  font-size: 1.1rem;
+  color: #000;
+  margin: 0 0 0.5rem 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.party-symbol-small {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 0.25rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.vote-statistics {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.vote-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.vote-count-large {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.vote-percentage-large {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000;
+}
+
+.progress-bar-container {
+  width: 200px;
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar.winner {
+  background: linear-gradient(90deg, #ffd700, #ffed4a);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.progress-bar.second {
+  background: linear-gradient(90deg, #c0c0c0, #e8e8e8);
+}
+
+.progress-bar.third {
+  background: linear-gradient(90deg, #cd7f32, #deb887);
+}
+
+.progress-bar.default {
+  background: linear-gradient(90deg, #64b5f6, #90caf9);
+}
+
+.no-results-message {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #2c3e50;
+}
+
+.no-results-message p {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+.election-timeline {
+  padding: 3rem 2rem;
+  background: #f8f9fa;
+  border-top: 1px solid #eee;
+}
+
+.timeline-title {
+  font-size: 1.8rem;
+  color: #000 !important;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.timeline-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ddd;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+  flex-direction: row-reverse;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  text-align: right;
+  margin-right: 3rem;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  margin-left: 3rem;
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  background: #4caf50;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px #4caf50;
+  z-index: 1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-content {
+  flex: 1;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-content h4 {
+  font-size: 1.2rem;
+  color: #000 !important;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.timeline-content p {
+  color: #000 !important;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.results-footer {
+  padding: 2rem;
+  text-align: center;
+  background: #f8f9fa;
+  border-top: 1px solid #eee;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .results-container {
+    padding: 1rem;
+  }
+  
+  .title-content h1 {
+    font-size: 2rem;
+  }
+  
+  .winner-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .winner-details {
+    text-align: center;
+  }
+  
+  .winner-stats {
+    justify-content: center;
+  }
+  
+  .statistics-dashboard {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+  
+  .candidate-result-row {
+    grid-template-columns: auto;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .candidate-info-section {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .vote-statistics {
+    align-items: center;
+  }
+  
+  .timeline-item {
+    flex-direction: column !important;
+  }
+  
+  .timeline-item .timeline-content {
+    margin: 0 !important;
+    text-align: center !important;
+    margin-top: 1rem !important;
+  }
+  
+  .timeline-container::before {
+    left: 30px;
+  }
+  
+  .timeline-dot {
+    left: 30px;
+  }
+}

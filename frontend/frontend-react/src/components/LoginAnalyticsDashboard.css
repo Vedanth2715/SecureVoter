@@ -1,0 +1,338 @@
+.login-analytics-dashboard {
+  padding: 24px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.analytics-header h2 {
+  color: #1a202c;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.time-range-selector select {
+  padding: 8px 16px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  background: white;
+  color: #4a5568;
+  font-size: 14px;
+  min-width: 150px;
+}
+
+.time-range-selector select:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+/* Overview Cards */
+.analytics-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.overview-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #cbd5e0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.overview-card.success {
+  border-left-color: #48bb78;
+}
+
+.overview-card.failed {
+  border-left-color: #f56565;
+}
+
+.overview-card.success-rate {
+  border-left-color: #4299e1;
+}
+
+.overview-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+/* Step Analytics */
+.step-analytics {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 32px;
+}
+
+.step-analytics h3 {
+  margin: 0 0 24px 0;
+  color: #1a202c;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.step-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.step-card {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.step-card h4 {
+  margin: 0 0 12px 0;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.step-success-rate {
+  font-size: 24px;
+  font-weight: 700;
+  color: #48bb78;
+}
+
+/* Performance Metrics */
+.performance-metrics {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 32px;
+}
+
+.performance-metrics h3 {
+  margin: 0 0 24px 0;
+  color: #1a202c;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.performance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.performance-card {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.performance-card h4 {
+  margin: 0 0 12px 0;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.performance-card .metric-value {
+  font-size: 20px;
+  color: #4299e1;
+}
+
+/* Security Violations */
+.security-violations {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 32px;
+}
+
+.security-violations h3 {
+  margin: 0 0 24px 0;
+  color: #1a202c;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.violations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.violation-item {
+  background: #fed7d7;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #f56565;
+}
+
+.violation-type {
+  font-weight: 600;
+  color: #c53030;
+  margin-bottom: 4px;
+}
+
+.violation-count {
+  color: #742a2a;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.violation-last-seen {
+  color: #742a2a;
+  font-size: 12px;
+}
+
+/* Hourly Pattern */
+.hourly-pattern {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hourly-pattern h3 {
+  margin: 0 0 24px 0;
+  color: #1a202c;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.pattern-chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 120px;
+  padding: 0 8px;
+  margin-bottom: 16px;
+  gap: 4px;
+}
+
+.hour-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+}
+
+.bar-fill {
+  background: linear-gradient(180deg, #4299e1 0%, #2b6cb0 100%);
+  border-radius: 4px 4px 0 0;
+  width: 100%;
+  min-height: 2px;
+  transition: all 0.3s ease;
+}
+
+.bar-fill:hover {
+  background: linear-gradient(180deg, #63b3ed 0%, #3182ce 100%);
+}
+
+.hour-label {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* Loading and Error States */
+.analytics-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: 18px;
+  color: #718096;
+}
+
+.analytics-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: 18px;
+  color: #e53e3e;
+  text-align: center;
+}
+
+.analytics-no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: 18px;
+  color: #718096;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-analytics-dashboard {
+    padding: 16px;
+  }
+  
+  .analytics-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .analytics-overview {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .step-cards,
+  .performance-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .metric-value {
+    font-size: 28px;
+  }
+  
+  .pattern-chart {
+    height: 80px;
+    gap: 2px;
+  }
+  
+  .hour-label {
+    font-size: 10px;
+  }
+}

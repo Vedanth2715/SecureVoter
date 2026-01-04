@@ -1,0 +1,50 @@
+
+> secureVoter-backend@1.0.0 dev
+> nodemon server.js
+
+[33m[nodemon] 3.1.10[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node server.js`[39m
+🔗 SecureVoter Backend v2.0 - Starting up...
+🔧 Development endpoints enabled: /api/dev/clear-rate-limits
+🔗 Initializing blockchain connection...
+📡 Connecting to blockchain: http://127.0.0.1:8545
+🗳️  Scheduled election status updates started (every 5 minutes)
+
+🗳️  SecureVoter Backend v2.0 - RUNNING
+🌐 Server: http://localhost:5001
+📊 Health: http://localhost:5001/health
+📈 Status: http://localhost:5001/status
+🔗 Blockchain: http://localhost:5001/api/blockchain/status
+
+✅ Ready to accept connections!
+
+✅ Blockchain network connection established
+MongoDB Connected: localhost
+📊 Network ID: 1337, Latest Block: 1
+👥 Available accounts: 10
+💰 Admin account: 0x627306090abaB3A6e1400e9345bC60c78a8BEf57
+📋 Contract address: 0x8CdaF0CD259887258Bc13a92C0a6dA92698644C0
+🔄 Contract source: Truffle artifacts
+🎉 Blockchain connection initialized successfully
+🧪 Testing contract methods...
+✅ Contract methods verified
+✅ Blockchain connection initialized successfully
+node:events:496
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: read EIO
+    at TTY.onStreamRead (node:internal/stream_base_commons:216:20)
+Emitted 'error' event on ReadStream instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -5,
+  code: 'EIO',
+  syscall: 'read'
+}
+
+Node.js v22.18.0
