@@ -1,290 +1,306 @@
-# 🗳️ SecureVoter - Decentralized Secure Voting System
+# SecureVoter
 
-**A comprehensive blockchain-based voting platform with advanced biometric security and multi-layer authentication.**
+SecureVoter is a full-stack, decentralized voting application that combines a React interface, a Node.js/Express API, MongoDB storage, face-based authentication, OTP verification, and Ethereum smart contracts.
 
-![SecureVoter](https://img.shields.io/badge/SecureVoter-v1.0-blue.svg)
-![Blockchain](https://img.shields.io/badge/Blockchain-Ethereum-green.svg)
-![Biometrics](https://img.shields.io/badge/Security-Biometrics-red.svg)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen.svg)
+## Features
 
----
+- Admin and voter authentication with JWT
+- Election and candidate management
+- Voter registration and approval workflows
+- Face registration, verification, liveness checks, and multi-face detection
+- Optional SMS OTP delivery through Fast2SMS
+- Timed voting sessions and duplicate-vote prevention
+- Ethereum-based election, candidate, and vote records
+- Admin dashboards, monitoring, analytics, and published results
 
-## 🌟 Key Features
+## Architecture
 
-### 🔒 **Multi-Layer Security**
-- **Face Authentication** with liveness detection
-- **Automatic OTP Generation** via SMS (1-minute window)
-- **Multi-Face Detection** prevents proxy voting
-- **Blockchain Immutability** - tamper-proof votes
-- **JWT Token Authentication** for secure sessions
+| Component | Technology | Default address |
+| --- | --- | --- |
+| Frontend | React 19, Vite 7, Material UI, Web3.js | http://localhost:5173 |
+| Backend API | Node.js, Express, Mongoose | http://localhost:5001 |
+| Biometric service | Python, Flask, OpenCV | http://localhost:5002 |
+| Database | MongoDB | mongodb://localhost:27017 |
+| Blockchain | Solidity, Truffle, Ganache | http://127.0.0.1:8545 |
 
-### 🗳️ **Complete Voting Workflow**
-- **Admin Panel** for election management (vedanth/2715)
-- **5-minute voting sessions** with automatic timeout
-- **Real-time face monitoring** during voting
-- **Instant blockchain recording** of votes
-- **Immediate results** after session ends
-
-### 🏗️ **Advanced Architecture**
-- **React.js Frontend** with protected routes
-- **Node.js/Express Backend** with MongoDB
-- **Python Flask Biometric Service** with OpenCV
-- **Ethereum Smart Contracts** via Truffle
-- **Web3 Integration** for blockchain interaction
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-1. **Node.js** (v16+)
-2. **Python** (3.8+)
-3. **MongoDB** (running on localhost:27017)
-4. **Ganache** (blockchain simulator on port 8545)
-
-### One-Command Startup
-```bash
-./start-all.sh
+```text
+SecureVoter/
+├── frontend/frontend-react/  # React and Vite client
+├── backend/                  # Express API, MongoDB models, services, and scripts
+│   ├── blockchain/           # Backend blockchain integration
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── services/
+├── biometric-service/        # Flask face and liveness service
+├── blockchain/               # Solidity contract, migrations, and Truffle config
+├── run-system.sh             # Local system startup and health-check script
+└── README.md
 ```
 
-### Manual Setup
+## Prerequisites
 
-#### 1. Backend Setup
+- Node.js 24 or a compatible Node.js LTS release
+- npm
+- Python 3.10 or 3.11
+- MongoDB running locally or through Docker
+- Ganache and Truffle for local blockchain development
+- A browser with webcam and camera permissions
+- `lsof` and `curl` for `run-system.sh`
+
+## Quick start
+
+From the repository root:
+
+```bash
+cp backend/.env.backup backend/.env
+chmod +x run-system.sh
+./run-system.sh
+```
+
+The script installs missing dependencies, starts Docker MongoDB when available, starts Ganache, compiles and deploys the smart contract, starts the biometric service if `.venv` exists, and starts the backend and frontend.
+
+Useful modes:
+
+```bash
+./run-system.sh --quick    # Start only services that are not already running
+./run-system.sh restart    # Stop and restart the services
+./run-system.sh --help
+```
+
+Service logs are written to `logs/`:
+
+- `logs/backend.log`
+- `logs/frontend.log`
+- `logs/biometric.log`
+- `logs/ganache.log`
+- `logs/truffle-compile.log`
+- `logs/truffle-migrate.log`
+
+## Manual setup
+
+### 1. Configure the backend
+
+```bash
+cp backend/.env.backup backend/.env
+```
+
+At minimum, configure these values in `backend/.env`:
+
+```dotenv
+NODE_ENV=development
+PORT=5001
+MONGO_URI=mongodb://localhost:27017/secureVoter
+MONGODB_URI=mongodb://localhost:27017/secureVoter
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRE=24h
+ADMIN_JWT_EXPIRE=8h
+BIOMETRIC_SERVICE_URL=http://localhost:5002
+BLOCKCHAIN_URL=http://127.0.0.1:8545
+BLOCKCHAIN_PROVIDER_URL=http://127.0.0.1:8545
+BLOCKCHAIN_NETWORK_ID=1337
+VOTING_CONTRACT_ADDRESS=
+BLOCKCHAIN_ENABLED=true
+FAST2SMS_API_KEY=
+```
+
+Both `MONGO_URI` and `MONGODB_URI` are used by different backend scripts, so keep both pointing to the same database. Use `FAST2SMS_API_KEY` to enable SMS delivery; otherwise OTP behavior is intended for development/test use.
+
+### 2. Start MongoDB
+
+With Docker:
+
+```bash
+docker run -d --name securevoter-mongo \
+  -p 27017:27017 \
+  mongo:latest
+```
+
+Or run your existing local MongoDB service.
+
+### 3. Start the blockchain
+
+```bash
+cd blockchain
+npm install
+npm run ganache
+```
+
+In another terminal:
+
+```bash
+cd blockchain
+npm run migrate:development
+```
+
+Truffle deploys the contract to Ganache network ID `1337`.
+
+### 4. Start the backend
+
 ```bash
 cd backend
 npm install
-node server.js
-# Runs on http://localhost:5001
+npm run seed
+npm start
 ```
 
-#### 2. Biometric Service Setup
+The backend is available at http://localhost:5001. Health and status endpoints are:
+
+- `GET /health`
+- `GET /status`
+- `GET /api/blockchain/status`
+
+### 5. Start the biometric service
+
 ```bash
 cd biometric-service
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# Runs on http://localhost:5002
 ```
 
-#### 3. Frontend Setup
+The service runs at http://localhost:5002.
+
+### 6. Start the frontend
+
 ```bash
 cd frontend/frontend-react
 npm install
 npm run dev
-# Runs on http://localhost:5173
 ```
 
-#### 4. Blockchain Setup
+Open http://localhost:5173.
+
+## Development accounts
+
+The seed script creates a development admin:
+
+```text
+Username: VEDANTH
+Password: 271520
+```
+
+The login controller normalizes usernames to lowercase, while the seed script stores `VEDANTH`; use the password and username exactly as stored by your seed script. If login fails, run:
+
+```bash
+cd backend
+node scripts/resetAdmin.js
+```
+
+This is seeded development data only. Change or remove default credentials before any real deployment.
+
+## Typical workflows
+
+### Admin
+
+1. Open http://localhost:5173 and select the admin login.
+2. Create an election and candidates.
+3. Register and approve voters.
+4. Register voter face data.
+5. Monitor login attempts, voting activity, and results.
+
+### Voter
+
+1. Open http://localhost:5173 and select the voter login.
+2. Enter the voter ID and phone number.
+3. Complete face verification and liveness checks.
+4. Verify the OTP.
+5. Enter a voting session and submit the vote.
+6. View the blockchain-backed transaction and election result.
+
+## API overview
+
+The main route groups are mounted in `backend/server.js`:
+
+| Base path | Purpose |
+| --- | --- |
+| `/api/auth` | Admin login, voter verification, OTP, logout, and token refresh |
+| `/api/voter` | Voter profiles, sessions, vote submission, history, and results |
+| `/api/admin` | Dashboard, voters, candidates, elections, analytics, and monitoring |
+| `/api/election` | Election creation and status management |
+| `/api/candidate` | Candidate CRUD operations |
+| `/api/biometric` | Face registration, verification, quality, and session monitoring |
+| `/api/blockchain` | Contract status, vote casting, deployment data, verification, and sync |
+| `/api/voting` | Voting sessions and result queries |
+| `/api/analytics/login` | Authentication analytics |
+| `/health` | Backend health response |
+| `/status` | Backend status and feature summary |
+
+Protected routes require a JWT bearer token. Admin routes also require the `admin` user type.
+
+## Validation and tests
+
+```bash
+# Frontend
+cd frontend/frontend-react
+npm run lint
+npm run build
+
+# Backend
+cd backend
+npm test
+
+# Solidity
+cd blockchain
+npm test
+```
+
+The backend also contains standalone diagnostic scripts for authentication, elections, blockchain voting, and end-to-end vote flows. These scripts are useful for local debugging but are not a replacement for the Jest test suite.
+
+## Troubleshooting
+
+### Port already in use
+
+```bash
+lsof -ti:5001 | xargs kill
+lsof -ti:5002 | xargs kill
+lsof -ti:5173 | xargs kill
+lsof -ti:8545 | xargs kill
+```
+
+### MongoDB connection
+
+Confirm the database is listening on port `27017` and that `MONGO_URI` in `backend/.env` is correct.
+
+### Blockchain is unavailable
+
+Start Ganache, compile the contract, migrate it to the development network, and restart the backend:
+
 ```bash
 cd blockchain
-npm install -g truffle
-truffle compile
-truffle migrate --network development
-# Requires Ganache on port 8545
+npm run ganache
+
+# Another terminal
+npm run migrate:development
 ```
 
----
+If a contract was deployed before restarting Ganache, redeploy with `npm run migrate:development`; Ganache restart addresses will otherwise differ from the old deployment.
 
-## 🎯 System Workflow
+### Camera or face verification fails
 
-### 👨‍💼 **Admin Workflow**
-1. **Login** with credentials (`vedanth` / `2715`)
-2. **Create Elections** with 5-minute sessions
-3. **Add Candidates** to elections
-4. **Register Voters** with biometric data
-5. **Monitor Results** in real-time
+- Grant camera permission to `localhost:5173`.
+- Use a well-lit, single-person frame.
+- Confirm the biometric service is healthy at http://localhost:5002/health.
+- Recheck `BIOMETRIC_SERVICE_URL` in `backend/.env`.
 
-### 🧑‍🤝‍🧑 **Voter Workflow**
-1. **Face Authentication** → liveness detection
-2. **Automatic OTP** → sent to registered mobile
-3. **Multi-Face Detection** → ensures single voter
-4. **Vote Casting** → recorded on blockchain
-5. **Immutable Storage** → tamper-proof results
+### OTP not received
 
----
+Set `FAST2SMS_API_KEY` with a valid key. SMS delivery depends on provider configuration and account balance. Development logs may expose test OTP behavior depending on `NODE_ENV`.
 
-## 🏛️ Project Structure
+## Security notes
 
-```
-SecureVoter/
-├── 📁 backend/                 # Node.js API Server
-│   ├── 📁 controllers/         # Request handlers
-│   ├── 📁 models/              # MongoDB schemas
-│   ├── 📁 routes/              # API endpoints
-│   ├── 📁 middleware/          # JWT authentication
-│   ├── 📁 services/            # Business logic
-│   ├── 📁 blockchain/          # Web3 integration
-│   └── 📄 server.js           # Main server file
-├── 📁 frontend/frontend-react/ # React.js Frontend
-│   ├── 📁 src/components/      # Reusable components
-│   ├── 📁 src/pages/          # Page components
-│   ├── 📁 src/services/       # API services
-│   └── 📄 src/App.jsx         # Main app component
-├── 📁 biometric-service/       # Python Flask Service
-│   ├── 📁 face_utils/         # Face recognition
-│   └── 📄 app.py              # Biometric API
-├── 📁 blockchain/              # Smart Contracts
-│   ├── 📁 contracts/          # Solidity contracts
-│   └── 📁 migrations/         # Deployment scripts
-├── 📁 face_encodings/          # Stored biometric data
-├── 📄 .env                    # Environment variables
-├── 📄 start-all.sh           # One-command startup
-└── 📄 README.md               # This file
-```
+This repository is designed for local demonstration and development. Before production use:
 
----
+- Replace all default and placeholder secrets.
+- Remove development admin credentials and debug endpoints.
+- Configure HTTPS and restrictive CORS origins.
+- Protect MongoDB and Ganache ports.
+- Add provider-specific SMS and OTP hardening.
+- Add release-grade biometric anti-spoofing and audit controls.
+- Move election keys and contract administration into a managed custody setup.
 
-## 🔧 Technology Stack
+## License
 
-| **Layer** | **Technology** | **Purpose** |
-|-----------|----------------|-------------|
-| **Frontend** | React.js, Vite, Web3.js | User interface & blockchain interaction |
-| **Backend** | Node.js, Express, MongoDB | API server & data management |
-| **Biometrics** | Python, Flask, OpenCV, MediaPipe | Face recognition & liveness detection |
-| **Blockchain** | Solidity, Truffle, Ganache | Smart contracts & vote storage |
-| **Database** | MongoDB | Voter and election data |
-| **Authentication** | JWT, Fast2SMS | Secure sessions & OTP |
-
----
-
-## 🛡️ Security Architecture
-
-### **Authentication Layers**
-1. **Admin**: Username/Password (`vedanth`/`2715`)
-2. **Voter**: Face Recognition → OTP → Session Token
-3. **Session**: JWT tokens with automatic expiry
-4. **Blockchain**: Voter ID hashing for privacy
-
-### **Anti-Fraud Measures**
-- **Liveness Detection**: Prevents photo/video spoofing
-- **Multi-Face Monitoring**: Real-time detection during voting
-- **Session Termination**: Automatic termination if multiple faces detected
-- **One-Vote Enforcement**: Smart contract prevents double voting
-- **Immutable Records**: Blockchain prevents vote tampering
-
----
-
-## 📊 API Endpoints
-
-### **Authentication**
-- `POST /api/auth/admin-login` - Admin login
-- `POST /api/auth/verify-voter` - Voter ID verification
-- `POST /api/auth/send-otp` - Send OTP after face verification
-- `POST /api/auth/verify-otp` - Verify OTP code
-
-### **Biometrics**
-- `POST /api/biometric/register` - Register face biometric
-- `POST /api/biometric/verify` - Verify face with liveness
-- `POST /api/biometric/detect-faces` - Multi-face detection
-
-### **Voting**
-- `POST /api/voting/start-session` - Start 5-minute session
-- `POST /api/voting/submit-vote` - Cast vote on blockchain
-- `POST /api/blockchain/cast-vote` - Direct blockchain interaction
-
----
-
-## 🎮 Demo Usage
-
-### **Admin Demo**
-1. Visit `http://localhost:5173`
-2. Click "Login as Admin"
-3. Use credentials: `vedanth` / `2715`
-4. Create elections and manage voters
-
-### **Voter Demo**
-1. Visit `http://localhost:5173`
-2. Click "Login as Voter"
-3. Enter registered Voter ID
-4. Complete face authentication
-5. Enter OTP (sent to mobile)
-6. Cast vote within 5-minute session
-
----
-
-## 🔍 Troubleshooting
-
-### **Common Issues**
-
-**Port Already in Use**
-```bash
-lsof -ti:5001 | xargs kill  # Kill backend
-lsof -ti:5002 | xargs kill  # Kill biometric service
-lsof -ti:5173 | xargs kill  # Kill frontend
-```
-
-**MongoDB Connection**
-```bash
-brew services start mongodb-community
-# or
-sudo systemctl start mongod
-```
-
-**Ganache Not Running**
-1. Download Ganache from Truffle Suite
-2. Create workspace with port 8545
-3. Deploy contracts: `truffle migrate`
-
-**Python Dependencies**
-```bash
-cd biometric-service
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
----
-
-## 📈 System Requirements
-
-### **Minimum**
-- 4GB RAM
-- Node.js 16+
-- Python 3.8+
-- MongoDB 4.4+
-- Modern browser with webcam
-
-### **Recommended**
-- 8GB RAM
-- SSD storage
-- Good lighting for face recognition
-- Stable internet for blockchain
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/NewFeature`)
-3. Commit changes (`git commit -m 'Add NewFeature'`)
-4. Push to branch (`git push origin feature/NewFeature`)
-5. Open Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 Developer
-
-**Vedanth Gowda**  
-🔑 Admin Credentials: `vedanth` / `2715`  
-📧 Contact: [Your Email]  
-🌐 GitHub: [Your GitHub]
-
----
-
-## 🎉 Acknowledgments
-
-- Ethereum Foundation for blockchain technology
-- OpenCV community for computer vision
-- React team for the frontend framework
-- MongoDB team for the database
-- All open-source contributors
-
----
-
-*Built with ❤️ for secure, transparent, and tamper-proof voting*
+No license file is currently included in this repository.
